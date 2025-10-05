@@ -1,0 +1,47 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' Display names match the example; aliases map to actual Java classes
+class "Abstraction" as Shape {
+  - impl : Implementor
+  + function()
+}
+
+interface "Implementor" as Renderer {
+  + implementation()
+}
+
+class "RefinedAbstraction" as Circle {
+  + refinedFunction()
+}
+
+class "RefinedAbstraction" as Square {
+  + refinedFunction()
+}
+
+class "ConcreteImplementor" as VectorRenderer {
+  + implementation()
+}
+
+class "ConcreteImplementor" as RasterRenderer {
+  + implementation()
+}
+
+' Composition (filled diamond) from Abstraction to Implementor
+Shape *-- Renderer
+
+' Refined abstractions extend Abstraction
+Circle --|> Shape
+Square --|> Shape
+
+' Concrete implementors implement Implementor
+VectorRenderer ..|> Renderer
+RasterRenderer ..|> Renderer
+
+note right of Shape
+  this.impl.implementation();
+end note
+
+@enduml
+
+
